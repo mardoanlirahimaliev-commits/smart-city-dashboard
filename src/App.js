@@ -6,7 +6,16 @@ import { Activity, Map as MapIcon, Shield, Zap, Wind } from 'lucide-react';
 
 function App() {
   // === MANA SHU YERGA QO'SHASIZ (Mantiqiy qism) ===
-  const [aqi, setAqi] = useState(35); 
+  const [aqi, setAqi] = useState(35); // Havo sifati uchun
+
+useEffect(() => {
+  const interval = setInterval(() => {
+    // Farg'ona uchun tasodifiy raqamlar (masalan 30-50 oralig'ida)
+    setAqi(Math.floor(Math.random() * (50 - 30 + 1)) + 30);
+  }, 5000); // Har 5 soniyada yangilanadi
+  return () => clearInterval(interval);
+}, []);
+  
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -48,7 +57,7 @@ function App() {
       <main className="main-content">
         {/* Chap taraf: Xarita uchun joy */}
         <div className="card" style={{ gridRow: 'span 2' }}>  
-          <h3>Shahar xaritasi</h3>
+          <h3>Farg'ona monitoring xaritasi</h3>
           <div className="map-placeholder" style={{ border: 'none' }}>
            <CityMap />
           </div>
